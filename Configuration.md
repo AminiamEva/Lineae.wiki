@@ -21,6 +21,7 @@ interface:
   theme: system           # system | light | dark
   zoom: 100               # 50–300 的整数，百分比
   zoomOnCtrlWheel: true   # Ctrl+滚轮 / 触摸板捏合缩放文档
+  continuedTables: true   # 超过一页的表格自动拆分并重复表头
   formattingMarks: true   # 显示段落标记等格式符号
   caretMotion: true       # 光标移动动画
   toolbar: [open, saveAs, download, language, assets]
