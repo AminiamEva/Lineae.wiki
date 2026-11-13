@@ -32,6 +32,13 @@ BibTeX / BibLaTeX 模块
 - 所有变更走 ProseMirror transaction，因此选区映射、撤销和重做是统一的。
 - 列表、标题、段落和表格使用编辑器自带的结构化命令，而不是直接改 DOM。
 
+### 排版与分页
+
+- `latex/typeset-layout.mjs` 根据 `\documentclass` 推导字号、基线、缩进与页面容量，并在整块边界规划分页。
+- `src/editor/typeset-pagination.js` 只生成背景纸张和 `translate` 样式；不向 ProseMirror 文档插入节点，也不把布局状态写到可编辑节点。
+- `latex/geometry.mjs` 在没有 `geometry` 宏包时使用 `article.cls` 的原生页面尺寸，而不是 geometry 的默认边距。
+- `assets/fonts/latin-modern` 内置 Latin Modern OTF，用于接近 XeLaTeX 的字形与度量。
+
 ### 数学
 
 - `src/editor/math-node.js` 把 MathLive 适配成行内原子节点。

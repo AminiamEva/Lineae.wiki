@@ -52,7 +52,8 @@ keybindings:
     find: ctrl+f
     leaveEnvironment: ctrl+j
     leaveAllEnvironments: ctrl+shift+j
-    toggleContextMarker: ctrl+t
+    # 浏览器保留 Ctrl+T，改用 Ctrl+Alt+T；Ctrl+E T 是等价别名。
+    toggleContextMarker: [ctrl+alt+t, ctrl+e t]
     ignoreBrowserZoomReset: null
     literalBacktick: alt+backtick
     undo: mod+z
@@ -82,7 +83,8 @@ keybindings:
     leaveFormula: ctrl+shift+j
     addRow: ctrl+e r
     addColumn: ctrl+e c
-    literalFence: ctrl+e t
+    toggleDisplayStyle: ctrl+e t
+    literalFence: ctrl+e shift+t
     left: ctrl+l
     right: ctrl+r
     frac: ctrl+f
