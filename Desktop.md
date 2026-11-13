@@ -11,7 +11,7 @@
 | 文件 | 说明 |
 | --- | --- |
 | `Lineae_0.1.0_x64-setup.exe` | 离线 NSIS 安装包，内置 WebView2 运行时，约 220 MB |
-| `Lineae-portable-preview.zip` | 免安装版，解压后运行，要求系统已安装 WebView2 |
+| `Lineae-portable.zip` | 免安装版，解压后运行，要求系统已安装 WebView2 |
 
 安装包体积主要来自离线 WebView2。便携版只有几 MB，因为它复用系统运行时。
 
@@ -57,9 +57,9 @@ Rust 侧维护一份「对话框选择过的路径」白名单。IPC 不能写�
 1. Web 构建并 vendored MathLive
 2. 数据测试、UI 测试、参考文献测试、Playwright 浏览器回归
 3. Tauri 打包
-4. 收集 `Lineae_0.1.0_x64-setup.exe` 与 `Lineae-portable-preview.zip`
+4. 收集 `Lineae_0.1.0_x64-setup.exe` 与 `Lineae-portable.zip`
 
-PR 与手动构建上传名为 `lineae-desktop-preview-<sha>` 的 artifact；标签构建同时把产物附到 prerelease。
+PR 与手动构建上传名为 `lineae-desktop-<sha>` 的 artifact；标签构建把产物附到 GitHub Release。标签名包含 `preview` 时发布 prerelease，否则发布正式版。
 
 本地不构建安装包。本地开发只编辑源码并安装 CI 产物。
 
@@ -83,4 +83,4 @@ PR 与手动构建上传名为 `lineae-desktop-preview-<sha>` 的 artifact；标
 - 便携版假定系统已有 WebView2；离线安装包会在缺失时安装它。
 - 无代码签名，Windows SmartScreen 可能提示未知发布者。
 - 缩放、光标动画、页边整段选择等交互与 Web 版一致，但触摸板捏合只能在真实设备上验证。
-- 桌面版不会跟随 Web 版自动更新，需要重新下载预览包。
+- 桌面版不会跟随 Web 版自动更新，需要重新下载安装包。

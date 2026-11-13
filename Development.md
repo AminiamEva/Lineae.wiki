@@ -69,7 +69,7 @@ node tests/editor.cjs
 
 1. 同样的 Web 构建与测试
 2. Tauri Windows 打包
-3. 上传 `lineae-desktop-preview-<sha>` artifact
+3. 上传 `lineae-desktop-<sha>` artifact
 4. 标签构建把安装包与便携版附到 prerelease
 
 ## 发布

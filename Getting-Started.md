@@ -9,7 +9,7 @@
 到 [Releases](https://github.com/AminiamEva/Lineae/releases) 下载最新的 `v0.1.0-preview.*`：
 
 - `Lineae_0.1.0_x64-setup.exe` —— 离线安装包，内置 WebView2 运行时，体积较大。
-- `Lineae-portable-preview.zip` —— 免安装，解压后运行，前提是系统已有 WebView2。
+- `Lineae-portable.zip` —— 免安装，解压后运行，前提是系统已有 WebView2。
 
 详细说明见 [桌面版](Desktop)。
 
