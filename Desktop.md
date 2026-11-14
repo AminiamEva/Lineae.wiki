@@ -25,7 +25,9 @@
 | `WINDOWS_CERTIFICATE_PASSWORD` | `.pfx` 密码 |
 | `WINDOWS_TIMESTAMP_URL` | 可选，RFC 3161 时间戳服务器，默认 DigiCert |
 
-没有配置 `WINDOWS_CERTIFICATE` 时，构建照常完成，但产物未签名，并在日志里给出提示。公开受信任的证书需要单独取得；CI 本身无法生成受信任身份。Azure Trusted Signing 等云 HSM 服务需要改用对应的 `signCommand`。配置好上述 PFX Secrets 后，后续标签构建会自动签名，不需要再改代码。
+没有配置 `WINDOWS_CERTIFICATE` 时，`preview` 标签仍会构建未签名产物；正式标签会在构建开始前失败，避免发布未签名版本。PR 和普通分支构建不要求证书。
+
+公开受信任的证书需要单独取得；CI 本身无法生成受信任身份。Azure Trusted Signing 等云 HSM 服务需要改用对应的 `signCommand`。配置好上述 PFX Secrets 后，后续标签构建会自动签名，不需要再改代码。
 
 请在本机运行以下命令配置，不要把证书或密码粘贴到 Issue 或聊天中：
 
