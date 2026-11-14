@@ -2,11 +2,11 @@
 
 桌面预览版把现有的 `apps/web` 编辑器包进 Tauri 2 外壳，目标是验证**离线使用、原生文件对话框和项目导出**。它只提供 Windows x64 构建，并且只在 GitHub Actions 的 Windows runner 上打包。
 
-> 预览版本号 `0.1.0`，未签名，没有更新通道，也不承诺发布稳定性。Web 版仍是主目标。
+> 预览版本号 `0.1.0`，没有更新通道，也不承诺发布稳定性。Web 版仍是主目标。
 
 ## 下载与安装
 
-在 [Releases](https://github.com/AminiamEva/Lineae/releases) 找到最新的 `v0.1.0-preview.*`：
+在 [Releases](https://github.com/AminiamEva/Lineae/releases) 找到最新的正式版或预览版：
 
 | 文件 | 说明 |
 | --- | --- |
@@ -14,6 +14,26 @@
 | `Lineae-portable.zip` | 免安装版，解压后运行，要求系统已安装 WebView2 |
 
 安装包体积主要来自离线 WebView2。便携版只有几 MB，因为它复用系统运行时。
+
+## 代码签名
+
+打 `v*` 标签时，Tauri 会在把程序嵌入 NSIS 之前调用 Authenticode 签名命令，并继续签名卸载程序和最终安装包；每次签名及最终产物都会用 `signtool verify /pa` 验证。签名需要仓库提供以下 Secrets：
+
+| Secret | 用途 |
+| --- | --- |
+| `WINDOWS_CERTIFICATE` | 代码签名证书的 base64 PKCS#12（`.pfx`） |
+| `WINDOWS_CERTIFICATE_PASSWORD` | `.pfx` 密码 |
+| `WINDOWS_TIMESTAMP_URL` | 可选，RFC 3161 时间戳服务器，默认 DigiCert |
+
+没有配置 `WINDOWS_CERTIFICATE` 时，构建照常完成，但产物未签名，并在日志里给出提示。公开受信任的证书需要单独取得；CI 本身无法生成受信任身份。Azure Trusted Signing 等云 HSM 服务需要改用对应的 `signCommand`。配置好上述 PFX Secrets 后，后续标签构建会自动签名，不需要再改代码。
+
+请在本机运行以下命令配置，不要把证书或密码粘贴到 Issue 或聊天中：
+
+```powershell
+pwsh apps/desktop/scripts/configure-signing.ps1 -Certificate C:\secure\lineae.pfx
+```
+
+脚本会安全提示输入密码，检查 PFX 是否包含私钥及代码签名用途，再通过 `gh secret set` 写入三项 Secrets；不会输出证书或密码。
 
 ## 包含的功能
 

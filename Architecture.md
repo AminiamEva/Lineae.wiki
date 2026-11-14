@@ -34,7 +34,7 @@ BibTeX / BibLaTeX 模块
 
 ### 排版与分页
 
-- `latex/typeset-layout.mjs` 根据 `\documentclass` 推导字号、基线、缩进与页面容量，并在整块边界规划分页。
+- `latex/typeset-layout.mjs` 根据 `\documentclass` 和字体/行距声明推导字号、基线、缩进与页面容量，并在块与段落视觉行边界规划分页。
 - `src/editor/typeset-pagination.js` 只生成背景纸张和 `translate` 样式；不向 ProseMirror 文档插入节点，也不把布局状态写到可编辑节点。
 - `latex/geometry.mjs` 在没有 `geometry` 宏包时使用 `article.cls` 的原生页面尺寸，而不是 geometry 的默认边距。
 - `assets/fonts/latin-modern` 内置 Latin Modern OTF，用于接近 XeLaTeX 的字形与度量。
