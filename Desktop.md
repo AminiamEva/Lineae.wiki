@@ -2,7 +2,7 @@
 
 桌面预览版把现有的 `apps/web` 编辑器包进 Tauri 2 外壳，目标是验证**离线使用、原生文件对话框和项目导出**。它只提供 Windows x64 构建，并且只在 GitHub Actions 的 Windows runner 上打包。
 
-> 预览版本号 `0.1.0`，没有更新通道，也不承诺发布稳定性。Web 版仍是主目标。
+> 预览版本号 `0.1.1`，没有更新通道，也不承诺发布稳定性。Web 版仍是主目标。
 
 ## 下载与安装
 
@@ -10,7 +10,7 @@
 
 | 文件 | 说明 |
 | --- | --- |
-| `Lineae_0.1.0_x64-setup.exe` | 离线 NSIS 安装包，内置 WebView2 运行时，约 220 MB |
+| `Lineae_0.1.1_x64-setup.exe` | 离线 NSIS 安装包，内置 WebView2 运行时，约 220 MB |
 | `Lineae-portable.zip` | 免安装版，解压后运行，要求系统已安装 WebView2 |
 
 安装包体积主要来自离线 WebView2。便携版只有几 MB，因为它复用系统运行时。
