@@ -16,6 +16,9 @@ Lineae 的界面偏好和快捷键使用 YAML 配置。仓库里的 `apps/web/co
 ```yaml
 version: 2
 
+typesetting:
+  defaultEngine: lualatex  # lualatex | xelatex | pdflatex
+
 interface:
   language: auto          # auto | en | zh-CN
   theme: system           # system | light | dark
@@ -123,6 +126,7 @@ keybindings:
 | 设置 | 允许值 |
 | --- | --- |
 | `version` | 必须是 `2` |
+| `typesetting.defaultEngine` | `lualatex`、`xelatex`、`pdflatex` |
 | `interface.language` | `auto`、`en`、`zh-CN` |
 | `interface.theme` | `system`、`light`、`dark` |
 | `interface.zoom` | 50–300 的整数 |

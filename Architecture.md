@@ -32,12 +32,15 @@ BibTeX / BibLaTeX 模块
 - 所有变更走 ProseMirror transaction，因此选区映射、撤销和重做是统一的。
 - 列表、标题、段落和表格使用编辑器自带的结构化命令，而不是直接改 DOM。
 
-### 排版与分页
+### 排版引擎与分页
 
-- `latex/typeset-layout.mjs` 根据 `\documentclass` 和字体/行距声明推导字号、基线、缩进与页面容量，并在块与段落视觉行边界规划分页。
+- `latex/typeset-layout.mjs` 根据 `\documentclass` 和字体/行距声明推导字号、基线、缩进与页面容量，并在块与段落视觉行边界规划分页。pdfLaTeX 路径额外检测字体宏包（`lmodern`、`mathpazo`、`newtxtext`、`helvet` 等）来推导 Computer Modern 字体栈。
+- `src/typesetting/engine-profile.mjs` 为三种引擎（XeLaTeX、LuaLaTeX、pdfLaTeX）提供统一的引擎档案接口：`documentStyle()`、段落参数与 CJK 精度评估。
+- `src/typesetting/engine-resolution.mjs` 从源码推断引擎：`% !TeX program` magic comment、引擎原语（`\XeTeX…`、`\directlua`）与特征宏包（`xeCJK`、`luatexja`）。显式选择优先，推断冲突时回落全局默认。
 - `src/editor/typeset-pagination.js` 只生成背景纸张和 `translate` 样式；不向 ProseMirror 文档插入节点，也不把布局状态写到可编辑节点。
 - `latex/geometry.mjs` 在没有 `geometry` 宏包时使用 `article.cls` 的原生页面尺寸，而不是 geometry 的默认边距。
-- `assets/fonts/latin-modern` 内置 Latin Modern OTF，用于接近 XeLaTeX 的字形与度量。
+- `assets/fonts/latin-modern` 内置 Latin Modern OTF，用于接近 XeLaTeX 的字形与度量；pdfLaTeX 档案改用 Computer Modern / CMU 字体栈。
+- 桌面版通过 `apps/web/src/ui/native-tex-preview.mjs` 提供基于 rtex/LuaLaTeX 的原生预览面板，与 JS 排版管线并行。
 
 ### 数学
 
@@ -100,7 +103,7 @@ BibTeX/BibLaTeX 引擎与编辑器界面分离，拥有自己的公开 API 与�
 - 受支持区块被编辑后，源码中的空白、注释和命令写法可能改变。
 - 复杂宏包构造与源码细节需要专门的适配器和无损语法模型。
 
-渲染与编译在架构上分离，但这**不是**接受不同视觉结果的理由。计划中的编译集成会提供参照，用来逐步校准字体度量、数学布局、间距、断行，最终是页面布局。
+渲染与编译在架构上分离，但这**不是**接受不同视觉结果的理由。桌面版的 LuaLaTeX 原生预览提供了编译参照，用来逐步校准字体度量、数学布局、间距、断行，最终是页面布局。
 
 ## 相关文档
 

@@ -110,9 +110,21 @@ Lineae 的支持范围以「编辑器能可靠识别和处理」为限。下面�
 
 见 [配置](Configuration)。
 
+## 排版引擎
+
+编辑区的排版由引擎档案（engine profile）驱动，支持三种引擎：
+
+- **LuaLaTeX**（默认）— 全局默认引擎；桌面版的原生 TeX 预览也基于 LuaLaTeX。
+- **XeLaTeX** — 经典 JS 排版路径，编辑区使用内置 Latin Modern OTF 字体。
+- **pdfLaTeX** — 使用 Computer Modern 字体栈；按前导区检测字体宏包（`lmodern`、`mathpazo`、`newtxtext`、`helvet`、`courier` 等）并切换对应的显示字体。
+
+引擎按以下顺序确定：文档或全局的显式选择优先；未选择时按源码特征推断——`% !TeX program` magic comment、引擎原语（`\XeTeX…`、`\directlua`）和特征宏包（`xeCJK` 指向 XeLaTeX，`luatexja` 指向 LuaLaTeX）。推断互相冲突时回落到全局默认。
+
+全局默认引擎可在设置面板的「排版」中修改。三种引擎共享同一套分页管线，切换只影响字体栈与度量参数。
+
 ## 排版与分页
 
-编辑区使用 Latin Modern 字体，并按 XeLaTeX 的 `article.cls` 页面几何排布：Letter / A4 / A5 / legal 纸张、10/11/12 pt 字号与对应基线。新建文档默认使用 Normal Margins（`2.2cm`）；导入文档沿用其 `geometry` 设置，没有 `geometry` 时使用 `article.cls` 的原生版心。分页模式使用服务器上真实 XeLaTeX 输出校准过页底容量；连续流模式取消页间距，适合作长文滚动编辑。
+编辑区使用所选引擎的字体栈（默认 LuaLaTeX；XeLaTeX 使用内置 Latin Modern），并按 `article.cls` 页面几何排布：Letter / A4 / A5 / legal 纸张、10/11/12 pt 字号与对应基线。新建文档默认使用 Normal Margins（`2.2cm`）；导入文档沿用其 `geometry` 设置，没有 `geometry` 时使用 `article.cls` 的原生版心。分页模式使用服务器上真实 XeLaTeX 输出校准过页底容量；连续流模式取消页间距，适合作长文滚动编辑。
 
 字体和行距会读取前导区声明：`fontspec` 的 `\setmainfont` / `\setmonofont`、`\setCJKmainfont`，`ctex` 的 `fontset=fandol|windows|mac|ubuntu|adobe`，以及 `\linespread`、`\fontsize{...}{...}\selectfont`。声明只影响编辑区显示，不改变导出的 LaTeX 源码。中文断行使用严格禁则，中西文之间保持约 `1/3em` 间距。
 
@@ -120,7 +132,7 @@ Lineae 的支持范围以「编辑器能可靠识别和处理」为限。下面�
 
 ## 明确没有实现
 
-- TeX 编译与 PDF 预览
+- 网页版的真实 TeX 编译（原生 LuaLaTeX 预览目前仅桌面版提供，仍属实验性）
 - 多文件项目工作流
 - 文件监听与自动重载
 - 图片内部与任意不可拆分节点的跨页拆分
