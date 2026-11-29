@@ -1,4 +1,4 @@
-# Features (English)
+﻿# Features (English)
 
 [中文](Features) · **English**
 
@@ -161,7 +161,7 @@ Pagination is a visual layer: it never touches the ProseMirror document and neve
 
 ## Explicitly not implemented
 
-- Real TeX compilation on the web (the desktop app bundles LuaLaTeX)
+- Real TeX compilation on the web (the desktop app bundles rtex 0.0.8 with LuaLaTeX)
 - Splitting inside images or other unsplittable nodes across pages
 - Desktop auto-update
 - Full support for arbitrary packages and custom macros
