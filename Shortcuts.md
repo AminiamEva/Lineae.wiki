@@ -81,6 +81,9 @@
 | 下一个 / 上一个占位槽 | `tab` / `shift+tab` |
 | 撤销 / 重做 | `mod+z` / `mod+y` 或 `mod+shift+z` |
 | 退出环境 / 退出公式 / 退出文件 | `mod+j` / `mod+shift+j` / `mod+alt+j` |
+| 字面围栏 | `mod+e` `shift+p` |
+| 公式内换行 | `enter` |
+| 删除当前结构 | `backspace` / `delete` |
 
 ## 源码模式
 
@@ -89,7 +92,8 @@
 | 查找 / 替换 | `mod+f` / `mod+h` |
 | 撤销 / 重做 | `mod+z` / `mod+y` 或 `mod+shift+z` |
 | 缩进 / 反缩进 | `tab` / `shift+tab` |
-| 源码缩放 | `mod+=` / `mod+-` |
+| 源码缩放 / 重置 | `mod+=` / `mod+-` / `mod+0` |
+| 自动补全 | `ctrl+space` |
 
 ## 说明
 

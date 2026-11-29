@@ -22,6 +22,14 @@ typesetting:
   defaultEngine: lualatex  # lualatex | xelatex | pdflatex
 
 interface:
+  sourceFontSize: 16      # source-view font size, integer 11–32 (px)
+  toolbarAutoHide: false  # auto-hide the ribbon in Document view
+  sourceToolbarAutoHide: true
+  sidebar:
+    files: true           # file tree
+    includes: true        # file includes
+    outline: true         # outline
+    citations: false      # citations
   language: auto          # auto | en | zh-CN | zh-Hant
   theme: system           # system | light | dark
   zoom: 100               # integer 50–300, percent
@@ -32,6 +40,7 @@ interface:
   toolbar: [open, saveAs, download, language, assets]
 
 editing:
+  indentOnSave: true      # format indentation on explicit save
   smartFences: true       # auto-complete $, \( \) and other math fences
   autoReplaceLigatures: false
   ligatures:
@@ -55,8 +64,9 @@ keybindings:
     splitMode: mod+e 3
     settings: [mod+comma, ctrl+comma]
     toggleRibbon: mod+alt+r
+    shortcutPriority: null  # "shortcut priority" toggle, unbound by default
     formattingMarks: mod+8
-    zoomIn: [ctrl+equal, mod+equal, ctrl+plus, mod+plus]
+    zoomIn: [ctrl+equal, mod+equal, ctrl+plus, mod+plus, ctrl+shift+plus, mod+shift+plus]
     zoomOut: [ctrl+minus, mod+minus]
     zoomReset: [mod+0, ctrl+0]
   editor:
@@ -72,14 +82,20 @@ keybindings:
     find: mod+e f
     leaveEnvironment: [mod+j, ctrl+j]
     leaveAllEnvironments: [mod+shift+j, ctrl+shift+j]
+    leaveFile: [mod+alt+j, ctrl+alt+j]
     # Browsers reserve Ctrl+T and never deliver it to the page; Ctrl+E T is the alias.
     toggleContextMarker: [mod+e t, mod+alt+t]
+    ignoreBrowserZoomReset: null
     literalBacktick: alt+backtick
     undo: mod+z
     redo: [mod+y, mod+shift+z]
     toggleBold: mod+b
     toggleItalic: null
+    toggleStrike: null
+    toggleUnderline: null
+    toggleCode: null
     toggleCodeBlock: mod+alt+c
+    toggleBlockquote: null
     toggleBulletList: mod+shift+8
     toggleOrderedList: mod+shift+7
     paragraph: mod+alt+0
@@ -90,6 +106,7 @@ keybindings:
     dollar: '$'
     toggleSuperscript: [mod+6, ctrl+6]
     toggleSubscript: [mod+shift+minus, ctrl+shift+minus]
+    codeLanguage: mod+e shift+l
     insertTable: mod+shift+6
     openTikz: mod+shift+t
   paragraph:
@@ -102,6 +119,15 @@ keybindings:
   math:
     superscript: [mod+6, ctrl+6]
     subscript: [mod+minus, ctrl+minus]
+    leaveEnvironment: [mod+j, ctrl+j]
+    leaveFormula: [mod+shift+j, ctrl+shift+j]
+    leaveFile: [mod+alt+j, ctrl+alt+j]
+    addRow: mod+e r
+    addColumn: mod+e c
+    toggleDisplayStyle: mod+e t
+    literalFence: mod+e shift+p
+    left: mod+l
+    right: mod+r
     frac: mod+f
     sqrt: [mod+2, ctrl+2]
     indexedRoot: [mod+shift+2, ctrl+shift+2]
@@ -121,12 +147,24 @@ keybindings:
     palette: backslash
     nextSlot: tab
     previousSlot: shift+tab
+    enterLine: enter
     eraseObject: [backspace, delete]
   source:
     find: mod+f
     replace: mod+h
     undo: mod+z
     redo: [mod+y, mod+shift+z]
+    zoomIn: [mod+equal, mod+plus]
+    zoomOut: mod+minus
+    zoomReset: mod+0
+    indent: tab
+    outdent: shift+tab
+    complete: ctrl+space
+  system:
+    copy: mod+c
+    cut: mod+x
+    paste: mod+v
+    selectAll: mod+a
 ```
 
 ## Shortcut syntax
@@ -150,6 +188,7 @@ Available modifiers: `mod`, `ctrl`, `meta`, `alt`, `shift`. A shortcut has at mo
 | `interface.language` | `auto`, `en`, `zh-CN`, `zh-Hant` |
 | `interface.theme` | `system`, `light`, `dark` |
 | `interface.zoom` | integer 50–300 |
+| `interface.sourceFontSize` | integer 11–32 |
 | `interface.toolbar` | subset of `open`, `saveAs`, `download`, `language`, `assets`, no repeats |
 | `interface.*` toggles | `true` / `false` |
 | `editing.ligatures` keys | 2–8 ASCII letters |

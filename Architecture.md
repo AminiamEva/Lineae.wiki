@@ -7,7 +7,7 @@ Lineae 的编辑模型是 ProseMirror 文档树，由 Tiptap 承载；MathLive �
 ## 分层
 
 ```text
-浏览器界面 / Tauri 外壳（功能区、状态栏、起始页）
+浏览器界面 / Tauri 外壳（功能区、状态栏、设置面板）
         |
         v
 工作模式：Document / Source / Split

@@ -81,6 +81,9 @@ These are the default bindings from `apps/web/config.yaml`; every one can be cha
 | Next / previous placeholder slot | `tab` / `shift+tab` |
 | Undo / redo | `mod+z` / `mod+y` or `mod+shift+z` |
 | Leave environment / formula / file | `mod+j` / `mod+shift+j` / `mod+alt+j` |
+| Literal fence | `mod+e` `shift+p` |
+| New line inside formula | `enter` |
+| Delete current structure | `backspace` / `delete` |
 
 ## Source mode
 
@@ -89,7 +92,8 @@ These are the default bindings from `apps/web/config.yaml`; every one can be cha
 | Find / replace | `mod+f` / `mod+h` |
 | Undo / redo | `mod+z` / `mod+y` or `mod+shift+z` |
 | Indent / outdent | `tab` / `shift+tab` |
-| Source zoom | `mod+=` / `mod+-` |
+| Source zoom / reset | `mod+=` / `mod+-` / `mod+0` |
+| Autocomplete | `ctrl+space` |
 
 ## Notes
 

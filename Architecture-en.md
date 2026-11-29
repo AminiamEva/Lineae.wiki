@@ -7,7 +7,7 @@ Lineae's editing model is a ProseMirror document tree carried by Tiptap; MathLiv
 ## Layers
 
 ```text
-Browser UI / Tauri shell (ribbon, status bar, start page)
+Browser UI / Tauri shell (ribbon, status bar, settings panel)
         |
         v
 Work modes: Document / Source / Split
