@@ -29,42 +29,44 @@ ProseMirror 文档树（可编辑）
 
 - `\documentclass`、`\usepackage` 等前言内容原样保留
 - `\title`、`\author`、`\maketitle`
-- `\section`、`\subsection`、`\subsubsection`，含带星号形式与短标题
-- `\label`、`\ref`、`\eqref`、目录
-- `\footnote`
+- `\section`、`\subsection`、`\subsubsection`，含带星号形式、短标题与跟随 label；**不支持 `chapter` / `part`**
+- `\label`、`\ref`、`\eqref`、`\autoref`、`\pageref`、`\cite`、目录（静态 key；引用页码等编译结果不提供）
+- `\footnote`（仅简单、无嵌套花括号的单行参数）
 - 段落、换行、注释（注释在受支持区块被编辑后可能不保留）
 
 **文本格式**
 
-- `\textbf`、`\textit`、`\underline`、`\sout`
-- 字体、字号、颜色命令中的一部分
+- `\textbf`、`\textit`（完整支持）；`\emph`、`\textsl`、`\texttt`、`\textsc`、`\fbox`、`\underline`、`\sout`、`uline` / `uuline` / `uwave`（部分映射）
+- 字体、字号（`zihao` / `setlength` 按源码映射保留）、颜色命令中的一部分
 - `\textsuperscript`、`\textsubscript`
 
 **列表与块**
 
-- `itemize`、`enumerate`、`description`
-- 引用块与代码块
+- `itemize`、`enumerate`、`description`（基本嵌套；不支持任意 `enumitem` 配置）
+- 引用块与代码块（`lstlisting` 仅限无选项或单个 `language` 选项；`verbatim` / `minted` / `\verb` 内容受保护但保留为源码）
+- `abstract`、`center`、`quote`
 - `\hrule` 分隔线
 
 **表格**
 
-- `tabular` 的基本结构
-- 部分列格式说明
-- `\multicolumn`
+- `tabular` 的基本结构、部分列格式说明、`\multicolumn` / `\multirow`
 - `booktabs` 的 `\toprule`、`\midrule`、`\bottomrule`
 - `tblr`（tabularray）、`tabularx`、`longtable` 与表格浮动体：保留原始源码，单元格编辑只对源码区间打补丁（PR #26 模型）
+- 适配器限制：`tblr` 的 `\SetCell` 仅支持跨列（跨行保留 Raw）；`tabularx` 的 `\multicolumn` 可解析，multirow 等未适配情况保留 Raw
 
 **数学**
 
-- 行内 `$...$`、`\(...\)`
-- 行间 `\[...\]`、`equation`、`align` 等选定的 AMS 环境
-- `\tag`、`\tag*`、`\notag`、`\nonumber` 的编号控制
-- 常用命令、矩阵、上下标、分式、根式、积分与大型运算符
+- 行内 `$...$`、`\(...\)`（仅常见单行形式；复杂或多行输入可能保留 Raw）
+- 行间 `\[...\]`、`$$...$$`、`equation`（含星号）及选定的对齐环境：`align`、`alignat`、`flalign`、`gather`、`multline`、`eqnarray`；`cases`、`aligned`、`matrix`、`array` 等内部环境整体保存为数学字符串
+- `\tag`、`\notag`、`\nonumber` 与 label 部分**恢复**（不提供 TeX 计数器语义）
+- 常用命令、矩阵、上下标、分式、根式、积分与大型运算符由 MathLive 呈现；能否显示/编辑某个命令是 MathLive 层的能力
 
 **图**
 
 - `figure` 环境中的 `\includegraphics`
-- `\caption`、`\label`、宽度、对齐与位置参数中的一部分
+- `\caption`、`\label`、对齐与位置参数中的一部分
+- 宽度仅接受 `linewidth` / `textwidth` 的数字倍数或 `cm` / `mm` / `pt`；不接受 `height`、裁剪或旋转选项
+- 导入时不扁平化多图与 `subfigure` / `minipage` 布局（保留 Raw）；编辑器面板可在受支持的单图上做裁剪、缩放或合并为子图（见 [功能概览](Features)）
 
 **定理类**
 

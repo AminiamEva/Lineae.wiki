@@ -7,7 +7,7 @@ The desktop app wraps the `apps/web` editor in a Tauri 2 shell and currently tar
 | Platform | Artifacts | Signing |
 | --- | --- | --- |
 | Windows x64 | Offline NSIS installer (bundles the WebView2 runtime), portable ZIP | Formal `v*` tags require Authenticode signing |
-| macOS Apple Silicon | DMG, app ZIP | ad-hoc signed (not notarized) |
+| macOS Apple Silicon (macOS 13.0+) | DMG, app ZIP | ad-hoc signed (not notarized) |
 | Linux x86_64 | AppImage, Debian package | unsigned |
 
 The latest version is **v0.2.3** (see [Releases](https://github.com/AminiamEva/Lineae/releases)). Every artifact ships with a SHA-256 checksum file; verify your download.

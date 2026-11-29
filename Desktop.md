@@ -7,7 +7,7 @@
 | 平台 | 产物 | 签名 |
 | --- | --- | --- |
 | Windows x64 | 离线 NSIS 安装包（内置 WebView2 运行时）、便携 ZIP | 正式 `v*` 标签要求 Authenticode 签名 |
-| macOS Apple Silicon | DMG、应用 ZIP | ad-hoc 签名（未公证） |
+| macOS Apple Silicon（macOS 13.0+） | DMG、应用 ZIP | ad-hoc 签名（未公证） |
 | Linux x86_64 | AppImage、Debian 包 | 未签名 |
 
 最新版本为 **v0.2.3**（见 [Releases](https://github.com/AminiamEva/Lineae/releases)）。每个产物都附带 SHA-256 校验文件，下载后请核对。

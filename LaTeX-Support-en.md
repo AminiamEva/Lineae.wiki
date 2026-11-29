@@ -29,42 +29,44 @@ Export runs the pipeline in reverse: supported nodes are re-serialised to LaTeX,
 
 - Preamble content such as `\documentclass` and `\usepackage` is kept verbatim
 - `\title`, `\author`, `\maketitle`
-- `\section`, `\subsection`, `\subsubsection`, including starred forms and short titles
-- `\label`, `\ref`, `\eqref`, table of contents
-- `\footnote`
+- `\section`, `\subsection`, `\subsubsection`, including starred forms, short titles, and trailing labels; **no `chapter` / `part`**
+- `\label`, `\ref`, `\eqref`, `\autoref`, `\pageref`, `\cite`, table of contents (static keys; compiled page numbers are not provided)
+- `\footnote` (simple, single-line argument without nested braces only)
 - Paragraphs, line breaks, comments (comments inside an edited supported block may not survive)
 
 **Text formatting**
 
-- `\textbf`, `\textit`, `\underline`, `\sout`
-- A subset of font, size, and colour commands
+- `\textbf`, `\textit` (fully supported); `\emph`, `\textsl`, `\texttt`, `\textsc`, `\fbox`, `\underline`, `\sout`, `uline` / `uuline` / `uwave` (partially mapped)
+- A subset of font, size (`zihao` / `setlength` kept via source mapping), and colour commands
 - `\textsuperscript`, `\textsubscript`
 
 **Lists and blocks**
 
-- `itemize`, `enumerate`, `description`
-- Block quotes and code blocks
+- `itemize`, `enumerate`, `description` (basic nesting; arbitrary `enumitem` configurations are not supported)
+- Block quotes and code blocks (`lstlisting` only without options or with a single `language` option; `verbatim` / `minted` / `\verb` content is protected but kept as source)
+- `abstract`, `center`, `quote`
 - `\hrule`
 
 **Tables**
 
-- Basic `tabular` structure
-- Selected column format specifiers
-- `\multicolumn`
+- Basic `tabular` structure, selected column specifiers, `\multicolumn` / `\multirow`
 - `booktabs` `\toprule`, `\midrule`, `\bottomrule`
 - `tblr` (tabularray), `tabularx`, `longtable`, and table floats: the original source is kept and cell edits patch source ranges only (PR #26 model)
+- Adapter limits: `tblr` `\SetCell` supports column spans only (row spans stay Raw); `tabularx` `\multicolumn` parses, while multirow and other unadapted cases stay Raw
 
 **Math**
 
-- Inline `$...$`, `\(...\)`
-- Display `\[...\]`, `equation`, `align`, and selected AMS environments
-- Numbering control via `\tag`, `\tag*`, `\notag`, `\nonumber`
-- Common commands, matrices, scripts, fractions, roots, integrals, and big operators
+- Inline `$...$`, `\(...\)` (common single-line forms; complex or multi-line input may stay Raw)
+- Display `\[...\]`, `$$...$$`, `equation` (incl. starred) and selected alignment environments: `align`, `alignat`, `flalign`, `gather`, `multline`, `eqnarray`; `cases`, `aligned`, `matrix`, `array` and other inner environments are stored as whole math strings
+- `\tag`, `\notag`, `\nonumber` and labels are **partially** restored (no TeX counter semantics)
+- Common commands, matrices, scripts, fractions, roots, integrals, and big operators are presented by MathLive; whether a given command renders/edits is a MathLive-layer capability
 
 **Figures**
 
 - `\includegraphics` inside `figure`
-- `\caption`, `\label`, and a subset of width, alignment, and placement options
+- `\caption`, `\label`, and a subset of alignment and placement options
+- Width accepts only numeric multiples of `linewidth` / `textwidth` or `cm` / `mm` / `pt`; `height`, cropping, or rotation options are not accepted
+- On import, multi-image and `subfigure` / `minipage` layouts are not flattened (kept Raw); the editor panel can crop, resize, or combine supported single images into subfigures (see [Features](Features-en))
 
 **Theorem-like**
 
