@@ -88,6 +88,7 @@
 | --- | --- |
 | 查找 / 替换 | `mod+f` / `mod+h` |
 | 撤销 / 重做 | `mod+z` / `mod+y` 或 `mod+shift+z` |
+| 缩进 / 反缩进 | `tab` / `shift+tab` |
 | 源码缩放 | `mod+=` / `mod+-` |
 
 ## 说明
@@ -95,3 +96,4 @@
 - macOS 上浏览器保留的按键（如 `Cmd+T`）无法送达页面；`Ctrl+E T`（即 `mod+e t`）作为切换上下文标记的别名。
 - 组合键中的反斜杠可写 `backslash`，逗号可写 `comma`。
 - 自定义 YAML 覆盖项继续生效；新默认值不会覆盖用户保存的自定义设置。
+- **快捷键优先**（Edge/Chrome，网页版）：状态栏按钮会请求网页全屏与 Keyboard Lock，让浏览器把已有快捷键优先发给 Lineae；需要安全连接与浏览器支持，开启后按钮变为「退出快捷键优先」。可用 `keybindings.global.shortcutPriority` 配置切换键（默认不绑定）。API 调用成功不代表所有系统快捷键都已送达，macOS 系统保留键仍需真机验证。

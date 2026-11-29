@@ -51,9 +51,10 @@ BibTeX / BibLaTeX module
 
 ### Native TeX workspace (desktop)
 
-- `src/ui/native-tex-preview.mjs` and `src/editor/native-surface/` implement direct editing of pages rendered by rtex (bundled LuaLaTeX): prose, inline and display math, tables, TikZ.
-- Hybrid editing pipeline: typed input is visible immediately; LaTeX geometry updates in the background and aligns with the painted glyphs. Pending DOM edits are marked stale until the geometry arrives.
-- ProseMirror remains the single document model and history; native pages only take over pointer, keyboard, and IME input.
+- `src/ui/native-tex-preview.mjs` and `src/editor/native-surface/` implement direct editing of pages rendered by rtex 0.0.8 (bundled distribution): prose, inline and display math, tables.
+- Hybrid editing pipeline (`docs/native-tex/hybrid-line-editing.md`): ProseMirror owns input, composition, selection, and history for the lifetime of an edit; the native page owns the confirmed glyphs. Obsolete glyphs are masked until that sheet has painted the matching revision, and a late complete page cannot roll back newer paragraph ink.
+- Sessions are hosted by Rust's `tex_session.rs` (experimental, trusted documents only): the bundled rtex is preferred, otherwise a system TeX Live LuaLaTeX is auto-detected (`RTEX_TEXLIVE_BIN`, `LINEAE_RTEX_PATH` override); missing tools are reported and never silently substituted.
+- Content the glyph painter cannot draw (Type 1/TTC fonts, images, TikZ, …) uses a revision-frozen whole-page PDF rendered by the bundled PDF.js 4.10.38; "Export clean PDF" is available only for a confirmed current frame.
 - Unknown or stale geometry never writes a guessed source range; edits apply only to verified source spans.
 - The legacy JS pipeline remains as a fallback and can be restored in settings (after a restart).
 
@@ -67,7 +68,7 @@ BibTeX / BibLaTeX module
 
 - `src/editor/latex-codec.js` converts between supported LaTeX and the editor tree; parsing and editing checkpoints preserve untouched source byte-for-byte.
 - `latex/document.mjs` keeps the preamble, document boundary, and opaque source blocks.
-- `latex/inline.mjs` recognises supported inline syntax; `latex/tables.mjs` recognises simple table syntax; `latex/packages.mjs` resolves package dependencies needed on export.
+- `latex/inline.mjs` recognises supported inline syntax; `latex/tables.mjs` recognises a restricted tabular syntax, and `latex/tblr.mjs` / `latex/tabularx.mjs` adapt supported source tables to the existing Table nodes while retaining source ranges, so cell edits patch rather than rebuild; `latex/packages.mjs` resolves package dependencies needed on export.
 
 ## Bibliography module
 

@@ -16,7 +16,7 @@ Download the latest release (currently **v0.2.3**) from [Releases](https://githu
 | macOS Apple Silicon | DMG / app ZIP (ad-hoc signed) |
 | Linux x86_64 | AppImage / Debian package |
 
-The desktop app bundles LuaLaTeX and opens documents in the **native typesetting workspace** by default: pages are rendered by real LuaLaTeX and you edit text, math, tables, and TikZ drawings directly on the rendered result. See [Desktop](Desktop-en).
+The desktop app bundles rtex 0.0.8 (LuaLaTeX) and opens documents in the **native typesetting workspace** by default: pages are rendered by real LuaLaTeX and you edit text, math, and tables directly on the rendered result. See [Desktop](Desktop-en).
 
 ## Run locally (web)
 
@@ -60,7 +60,7 @@ Then open <http://localhost:8000>.
 
 ## First steps
 
-1. The app opens on the **start page**, where you can create a document from the blank template catalog, or open an existing `.tex` file or project.
+1. The app opens ready to edit: new documents use the default template preamble, and you can open an existing `.tex` file or project.
 2. Edit text, math, and tables directly; constructs the web app does not support are kept as source blocks, visible in Source mode.
 3. `Ctrl+S` (macOS: `Cmd+S`) saves. If the browser supports the File System Access API the file is written back, otherwise it falls back to a download.
 4. Create or open a **project** to manage multi-file documents: sidebar file tree, `\include`/`\input` navigation, and outline jumps. See [Features](Features-en).

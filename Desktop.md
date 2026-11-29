@@ -16,18 +16,19 @@
 
 ## 原生 LuaLaTeX 工作区
 
-与网页版最大的区别：桌面版**内置 LuaLaTeX**，默认在原生排版工作区打开文档。
+与网页版最大的区别：桌面版**捆绑 rtex 0.0.8**（固定发布版，含 TeX 资源，SHA-256 校验），默认在原生 LuaLaTeX 工作区打开文档（可在设置切回传统 JS 工作区，重启生效）。
 
-- 页面由真实 LuaLaTeX 渲染，文字、公式、表格、TikZ 直接在渲染结果上编辑
-- 输入即时可见，LaTeX 几何在后台更新并逐步对齐（混合编辑管线）
-- 中文输入法（IME）、首行缩进与中西文标点按 Fandol 度量处理
-- 可在设置中切回传统 JS 排版工作区（重启生效）
+- 页面由真实 LuaLaTeX 渲染，文字、公式、表格直接在渲染结果上编辑
+- 混合编辑：输入、合成、选区与历史由 ProseMirror 拥有，原生页面拥有确认的字形；过时字形在匹配版本绘制前被遮罩
+- 启动会话前有单独的**原生信任对话框**（LuaLaTeX 可执行 Lua，临时目录与禁用 shell-escape 不是沙箱）
+- 字形绘制器无法绘制的内容用版本冻结的整页 PDF 和捆绑的 PDF.js 4.10.38 渲染
+- 应用会自动检测本机 TeX Live 的 LuaLaTeX（macOS `/Library/TeX/texbin`、Windows 系统盘最新年份目录），`RTEX_TEXLIVE_BIN` / `LINEAE_RTEX_PATH` 可显式指定
 
 ## 包含的功能
 
 - 原生「打开 / 保存 / 另存为」对话框，处理 UTF-8 `.tex` 与工程
 - 原生 ZIP / YAML 导出，复用 Web 版的项目导出代码
-- 内置 MathLive 脚本、字体、品牌资源、编辑器 bundle 与 rtex（LuaLaTeX）资源
+- 捆绑 MathLive 脚本、字体、品牌资源、编辑器 bundle、rtex 0.0.8 及其 TeX 资源、PDF.js 4.10.38（离线 PDF 渲染）
 - macOS 原生窗口菜单与平铺快捷键
 
 ## 不包含的功能
@@ -45,7 +46,7 @@
 | `WINDOWS_CERTIFICATE_PASSWORD` | `.pfx` 密码 |
 | `WINDOWS_TIMESTAMP_URL` | 可选，RFC 3161 时间戳服务器，默认 DigiCert |
 
-没有配置 `WINDOWS_CERTIFICATE` 时，预览标签仍会构建未签名产物；正式标签会在构建开始前失败，避免发布未签名版本。
+没有配置 `WINDOWS_CERTIFICATE` 时，预览标签仍会构建未签名产物；正式标签默认要求证书，手动触发的发布也可显式设置 `allow_unsigned: true` 选择未签名分发，但工作流会校验相关二进制确实未签名，且发布说明必须披露这一状态。
 
 在本机配置（不要把证书或密码粘贴到 Issue 或聊天中）：
 

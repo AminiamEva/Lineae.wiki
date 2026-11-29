@@ -51,9 +51,10 @@ BibTeX / BibLaTeX 模块
 
 ### 原生 TeX 工作区（桌面版）
 
-- `src/ui/native-tex-preview.mjs` 与 `src/editor/native-surface/` 实现由 rtex（内置 LuaLaTeX）渲染页面的直接编辑：文字、行内与行间公式、表格、TikZ。
-- 混合编辑管线：输入即时可见，LaTeX 几何在后台更新后与已绘制字形对齐；待生效的 DOM 编辑在几何到达前标记为 stale。
-- ProseMirror 仍是唯一的文档模型与历史；原生页面只接管指针、键盘与 IME 输入。
+- `src/ui/native-tex-preview.mjs` 与 `src/editor/native-surface/` 实现由 rtex 0.0.8（捆绑分发）渲染页面的直接编辑：文字、行内与行间公式、表格。
+- 混合编辑管线（`docs/native-tex/hybrid-line-editing.md`）：ProseMirror 在编辑期间拥有输入、合成、选区与历史，原生页面拥有确认的字形；过时字形在页面绘制出匹配版本前被遮罩；主段落变化按主机增量重建，迟到的完整页不会回滚更新的段落墨迹。
+- 会话由 Rust 的 `tex_session.rs` 托管（实验性、仅限受信任文档）：优先使用捆绑 rtex，其次自动检测本机 TeX Live（`RTEX_TEXLIVE_BIN`、`LINEAE_RTEX_PATH` 可覆盖），缺失工具会被报告而不是静默替换引擎。
+- 字形绘制器无法绘制的内容（Type 1/TTC 字体、图片、TikZ 等）使用版本冻结的整页 PDF 与捆绑的 PDF.js 4.10.38 渲染；「导出干净 PDF」仅对已确认的当前帧可用。
 - 未识别或过期的几何从不回写猜测的源码范围；编辑只应用到「验证过的源码区间」。
 - 传统 JS 排版管线保留为后备，可在设置中切回（重启生效）。
 
@@ -67,7 +68,7 @@ BibTeX / BibLaTeX 模块
 
 - `src/editor/latex-codec.js` 在受支持 LaTeX 与编辑器树之间转换；解析与编辑检查点逐字节保留未触碰的源码。
 - `latex/document.mjs` 保留前言、document 边界和不透明源码块。
-- `latex/inline.mjs` 识别受支持的行内语法；`latex/tables.mjs` 识别简单表格语法；`latex/packages.mjs` 解析导出时需要的宏包依赖。
+- `latex/inline.mjs` 识别受支持的行内语法；`latex/tables.mjs` 识别受限的 tabular 语法，`latex/tblr.mjs` 与 `latex/tabularx.mjs` 把受支持的源码表格适配到现有 Table 节点并保留源码区间，保证单元格编辑只打补丁；`latex/packages.mjs` 解析导出时需要的宏包依赖。
 
 ## 参考文献模块
 

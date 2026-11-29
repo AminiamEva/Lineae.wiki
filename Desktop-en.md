@@ -16,18 +16,19 @@ The latest version is **v0.2.3** (see [Releases](https://github.com/AminiamEva/L
 
 ## Native LuaLaTeX workspace
 
-The key difference from the web app: the desktop app **bundles LuaLaTeX** and opens documents in the native typesetting workspace by default.
+The key difference from the web app: the desktop app **bundles rtex 0.0.8** (a pinned, SHA-256-verified release including its TeX assets) and opens documents in the native LuaLaTeX workspace by default (the legacy JS workspace remains selectable in settings, applied after a restart).
 
-- Pages are rendered by real LuaLaTeX; prose, math, tables, and TikZ are edited directly on the rendered result
-- Hybrid editing: typed input is visible immediately while LaTeX geometry catches up in the background
-- CJK IME, first-line indents, and CJK punctuation follow Fandol metrics
-- The legacy JS typesetting workspace remains available in settings (applies after a restart)
+- Pages are rendered by real LuaLaTeX; prose, math, and tables are edited directly on the rendered result
+- Hybrid editing: ProseMirror owns input, composition, selection, and history; the native page owns the confirmed glyphs, masked until the matching revision is painted
+- A separate **native trust dialog** starts each session (LuaLaTeX can execute Lua; a temporary directory with disabled shell-escape is not a sandbox)
+- Content the glyph painter cannot draw uses a revision-frozen whole-page PDF rendered by the bundled PDF.js 4.10.38
+- A system TeX Live LuaLaTeX is auto-detected (macOS `/Library/TeX/texbin`, latest `\texlive\<year>` on Windows); `RTEX_TEXLIVE_BIN` / `LINEAE_RTEX_PATH` override
 
 ## Included
 
 - Native open/save/save-as dialogs handling UTF-8 `.tex` files and projects
 - Native ZIP / YAML export, reusing the web project-export code
-- Bundled MathLive scripts, fonts, brand assets, the editor bundle, and rtex (LuaLaTeX) resources
+- Bundled MathLive scripts, fonts, brand assets, the editor bundle, rtex 0.0.8 with its TeX assets, and PDF.js 4.10.38 (offline PDF rendering)
 - macOS native window menu and tiling shortcuts
 
 ## Not included
@@ -45,7 +46,7 @@ When a `v*` tag is pushed, Tauri invokes the Authenticode signing command before
 | `WINDOWS_CERTIFICATE_PASSWORD` | The `.pfx` password |
 | `WINDOWS_TIMESTAMP_URL` | Optional RFC 3161 timestamp server, defaults to DigiCert |
 
-Without `WINDOWS_CERTIFICATE`, preview tags still build unsigned artifacts; formal tags fail before the build to avoid publishing unsigned releases.
+Without `WINDOWS_CERTIFICATE`, preview tags still build unsigned artifacts; formal tags require a certificate by default, and a manual release may explicitly set `allow_unsigned: true` to publish unsigned — the workflow verifies those binaries are unsigned and the release notes must disclose the status.
 
 Configure locally (never paste certificates or passwords into issues or chats):
 

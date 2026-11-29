@@ -21,7 +21,7 @@ ProseMirror document tree (editable)
 
 Export runs the pipeline in reverse: supported nodes are re-serialised to LaTeX, opaque blocks are written back verbatim.
 
-> This page describes the **web JS typesetting pipeline** subset. The desktop native LuaLaTeX workspace supports more constructs on top of real TeX rendering (e.g. `tabularx`, `tabularray`, `longtable`, visual TikZ / CircuiTikZ editing); unsupported parts are likewise kept as source.
+> This page describes the **web JS typesetting pipeline** subset. The desktop native LuaLaTeX workspace is typeset and rendered by the real TeX engine, so construct coverage follows the engine; unsupported parts are likewise kept as source.
 
 ## Supported constructs
 
@@ -52,6 +52,7 @@ Export runs the pipeline in reverse: supported nodes are re-serialised to LaTeX,
 - Selected column format specifiers
 - `\multicolumn`
 - `booktabs` `\toprule`, `\midrule`, `\bottomrule`
+- `tblr` (tabularray), `tabularx`, `longtable`, and table floats: the original source is kept and cell edits patch source ranges only (PR #26 model)
 
 **Math**
 

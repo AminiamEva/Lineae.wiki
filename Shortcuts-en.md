@@ -88,6 +88,7 @@ These are the default bindings from `apps/web/config.yaml`; every one can be cha
 | --- | --- |
 | Find / replace | `mod+f` / `mod+h` |
 | Undo / redo | `mod+z` / `mod+y` or `mod+shift+z` |
+| Indent / outdent | `tab` / `shift+tab` |
 | Source zoom | `mod+=` / `mod+-` |
 
 ## Notes
@@ -95,3 +96,4 @@ These are the default bindings from `apps/web/config.yaml`; every one can be cha
 - Keys the browser reserves on macOS (e.g. `Cmd+T`) cannot reach the page; `mod+e t` serves as the alias for toggling context markers.
 - In chords, backslash may be written `backslash` and comma as `comma`.
 - Existing YAML overrides keep working; new defaults never overwrite user-saved customisations.
+- **Shortcut priority** (Edge/Chrome, web): a status-bar button requests fullscreen plus Keyboard Lock so the browser hands existing shortcuts to Lineae first. Requires a secure connection and browser support; while active the button becomes "Exit shortcut priority". Bind a toggle via `keybindings.global.shortcutPriority` (unbound by default). A successful API call does not guarantee every system shortcut is delivered — macOS-reserved keys still need verification on a real Mac.

@@ -12,11 +12,11 @@ It depends on the version:
 ## Do I need a TeX distribution?
 
 - **Web**: no. It is a static web app — opening `.tex` files, editing, and exporting all happen in the browser.
-- **Desktop**: no. LuaLaTeX (rtex) is bundled inside the app.
+- **Desktop**: usually not. The app bundles a pinned rtex 0.0.8 (including its TeX assets, SHA-256 verified). If a local TeX Live exists, its LuaLaTeX is auto-detected (`RTEX_TEXLIVE_BIN` / `LINEAE_RTEX_PATH` can override); missing tools are reported and never silently substituted.
 
 ## Can I open my thesis directly?
 
-Most common structures, yes. But Lineae recognises only a clearly defined LaTeX subset; the web app keeps custom packages and complex tables as source blocks rather than rendering them. The desktop native workspace supports more constructs (including `tabularx`, `tabularray`, `longtable`, and TikZ editing). Try a copy first and check the result against the source.
+Most common structures, yes. But Lineae recognises only a clearly defined LaTeX subset; the web app keeps custom packages and complex tables as source blocks rather than rendering them. The desktop native workspace is typeset by real LuaLaTeX and covers more constructs. Try a copy first and check the result against the source.
 
 ## Will it mangle my `.tex` file?
 
@@ -24,7 +24,7 @@ Opening and exporting without changes preserves the original source; parsing and
 
 ## Is there a PDF preview?
 
-- **Desktop**: yes. The native workspace itself is LuaLaTeX-rendered pages, and you can export PDF.
+- **Desktop**: yes. The native workspace itself is LuaLaTeX-rendered pages; "Export clean PDF" is available only for a confirmed current frame, naming the source revision.
 - **Web**: no. The web app does no real compilation.
 
 ## Are multi-file projects supported?
@@ -33,7 +33,7 @@ Yes. Create or open a project and use the sidebar file tree, `\\include` / `\\in
 
 ## Which LaTeX packages are supported?
 
-It depends on the construct, not the package name. Lineae recognises syntax patterns — `booktabs` rules, selected AMS math environments, `\\includegraphics` inside `figure`, TikZ / CircuiTikZ drawings. The expansion of arbitrary packages cannot be reproduced in the browser. See [LaTeX Support](LaTeX-Support-en).
+It depends on the construct, not the package name. Lineae recognises syntax patterns — `booktabs` rules, `tblr` / `tabularx` / `longtable` source-range editing, selected AMS math environments, `\\includegraphics` inside `figure`, TikZ / CircuiTikZ drawings. The expansion of arbitrary packages cannot be reproduced in the browser. See [LaTeX Support](LaTeX-Support-en).
 
 ## How is the typesetting engine chosen?
 
@@ -45,7 +45,7 @@ Yes. The desktop app runs fully offline, LuaLaTeX included. The web app is hoste
 
 ## Why is the Windows installer large?
 
-The installer uses the **offline** WebView2 install mode (it bundles the runtime) and also bundles MathLive, fonts, and LuaLaTeX resources. The portable build assumes WebView2 is already installed. Verify downloads with the SHA-256 checksum files attached to each Release.
+The installer uses the **offline** WebView2 install mode (it bundles the runtime) and also bundles MathLive, fonts, rtex 0.0.8 with its TeX assets, and PDF.js. The portable build assumes WebView2 is already installed. Verify downloads with the SHA-256 checksum files attached to each Release.
 
 ## Trackpad pinch doesn't zoom on desktop?
 

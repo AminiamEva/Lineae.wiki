@@ -52,14 +52,15 @@ Math input relies heavily on shortcuts — see [Shortcuts](Shortcuts-en).
 **Available**
 
 - Basic `tabular` structure, selected column specs, merged columns, `booktabs` rules
+- `tblr` (tabularray), `tabularx`, `longtable`, and table floats: handled with the PR #26 model — the original table source is kept and edits patch cell source ranges only
 - In-cell editing, row/column operations, context menus
 - Select a whole table with its left handle, then align with `Ctrl+E` `L` / `I` / `R`
 - Tables longer than one page split by row with a repeated header; a "continued table" toggle is on the table toolbar
-- The desktop native workspace additionally edits `tabularx`, `tabularray`, `longtable`, and row/column spans natively
 
 **Limits**
 
-- Complex column formats and nested tables fall back to source blocks on the web.
+- Complex column formats and nested tables fall back to source blocks.
+- As an accepted PR #26 trade-off, the old per-edge rule-toggle buttons and rule/margin interactions that depended on the semantic table model are removed; any replacement must be rebuilt on the PR #26 source-range model.
 - Cross-page splitting only applies in paginated view; the continuation header is a read-only visual copy edited on the first page.
 
 ## Theorem-like environments
@@ -70,9 +71,10 @@ Bodies of theorems, lemmas, propositions, and corollaries render in italics per 
 
 ## TikZ and CircuiTikZ
 
-- TikZ figures render inline; double-click opens the **visual editor** (TikZ Studio) with canvas selection, panning, node/component editing, and source fallback
-- About 400 built-in circuit and general component definitions; the CircuiTikZ editor covers component, wiring, and label property panels
-- Previews are rendered by a real TeX engine, matching compiled output; source is preserved verbatim
+**TikZ.** The **Insert → TikZ** studio combines a code pane with a live preview. It accepts a preamble/library block and a TikZ body, can insert the result into the document, and also renders `tikz-general` code blocks in the body. The preview runs entirely in the browser through the prebuilt `mp-tikz-wasm` runtime ([jmckalex/mp-tikz-wasm](https://github.com/jmckalex/mp-tikz-wasm), LGPL-3.0-or-later). The large WASM/TeX bundle is intentionally kept out of the source tree; install the pinned release once with `npm run vendor:tikz` into `apps/web/vendor/mp-tikz-wasm/`.
+
+**CircuiTikZ.** A visual editor provides circuit-specific component libraries, a snap grid, orthogonal wiring, and draggable component and terminal placement. Component values, labels, rotation, and properties are editable; existing `circuitikz` source can be imported, edited visually, and exported again, and the generated environment is inserted back and previewed through the same TeX runtime. The editor architecture is adapted from [Circuit2TikZ/CircuiTikZ-Designer](https://github.com/Circuit2TikZ/CircuiTikZ-Designer) (GPL-3.0). The symbol library is implemented from a frozen spec of **402** components (snap points and adjustment points defined per component; see `docs/TIKZ_COMPONENTS_SPEC.md`).
+
 - Subfigure grouping, multi-image selection, image cropping, and synchronised resizing
 - `wrapfigure` floats wrap text following TeX's wrapfig rules
 
@@ -97,13 +99,15 @@ The global default can be changed in Settings → Typesetting. On the web, all t
 
 ## Desktop native workspace
 
-The desktop app defaults to a **native LuaLaTeX workspace**:
+The desktop app defaults to a **native LuaLaTeX workspace** (the legacy JS workspace remains selectable in settings, applied after a restart):
 
-- Pages are rendered by the bundled LuaLaTeX (rtex); prose, math, tables, and TikZ are edited directly on the rendered result
-- Hybrid editing: typed input is visible immediately, and LaTeX geometry catches up and aligns in the background
-- Full CJK IME support; first-line indents and CJK punctuation follow Fandol metrics
-- Native undo/redo, format painter, search highlighting, reference and footnote insertion
-- The legacy JS workspace remains available in settings (applies after a restart)
+- Pages are rendered by the **bundled rtex 0.0.8** (a pinned, SHA-256-verified release including its TeX assets); prose, math, and tables are edited directly on the rendered result
+- Hybrid editing: ProseMirror owns input, composition, selection, and history for the lifetime of an edit; the native page owns the confirmed glyphs, and obsolete glyphs are masked until the sheet has painted the matching revision
+- A separate **native trust dialog** starts each session: LuaLaTeX can execute Lua with the user's file privileges, and a temporary directory with disabled shell-escape is not a sandbox — only trusted documents and projects are in scope
+- Content the glyph painter cannot draw (Type 1/TTC fonts, images, TikZ, …) uses a revision-frozen whole-page PDF rendered by the bundled PDF.js 4.10.38
+- "Export clean PDF" is available only for a confirmed current frame, names the source revision, and uses the native save dialog
+- A system TeX Live LuaLaTeX is auto-detected (macOS `/Library/TeX/texbin`, latest `\texlive\<year>` on the Windows system drive); `RTEX_TEXLIVE_BIN` and `LINEAE_RTEX_PATH` can override
+- CJK IME input is wired into the native surface; candidate-window placement and other on-device checks are still on the acceptance list
 
 ## Figures, labels, and references
 
@@ -140,7 +144,7 @@ See the [Bib engine API](https://github.com/AminiamEva/Lineae/blob/main/docs/bib
 - Simplified Chinese, Traditional Chinese, and English interfaces (defaults to the system language)
 - Light, dark, and system themes
 - Document zoom 50%–300% with `Ctrl+wheel` and trackpad pinch
-- Start page with a blank template catalog; new documents apply the template preamble
+- New documents start from the default template preamble
 - Ribbon-style toolbar: grouped tabs, collapsible, glass styling; a floating toolbar follows the selection
 - Status bar: paginated/continuous toggle, document statistics, zoom controls, and the typesetting engine panel
 - Preferences are stored as YAML in browser-local storage and can be imported/exported

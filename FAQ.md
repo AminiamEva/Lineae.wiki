@@ -12,11 +12,11 @@
 ## 需要安装 TeX 发行版吗？
 
 - **网页版**：不需要。它是静态 Web 应用，打开 `.tex` 文件、编辑、导出都在浏览器内完成。
-- **桌面版**：不需要。LuaLaTeX（rtex）已经内置在应用里。
+- **桌面版**：通常不需要。应用捆绑固定版本的 rtex 0.0.8（含 TeX 资源，SHA-256 校验）。如果本机装有 TeX Live，应用也会自动检测其 LuaLaTeX（可用 `RTEX_TEXLIVE_BIN` / `LINEAE_RTEX_PATH` 显式指定），缺失的工具会被报告，不会静默替换引擎。
 
 ## 能直接打开我的论文吗？
 
-多数常见结构可以。但 Lineae 只识别一个明确的 LaTeX 子集，网页版会把自定义宏包、复杂表格等作为源码块保留，而不是渲染出来。桌面原生工作区支持的构造更多（含 `tabularx`、`tabularray`、`longtable`、TikZ 编辑等）。建议先用副本试，并对照源码检查结果。
+多数常见结构可以。但 Lineae 只识别一个明确的 LaTeX 子集，网页版会把自定义宏包、复杂表格等作为源码块保留，而不是渲染出来。桌面原生工作区由真实 LuaLaTeX 排版，支持的构造更多。建议先用副本试，并对照源码检查结果。
 
 ## 会破坏我的 `.tex` 文件吗？
 
@@ -24,7 +24,7 @@
 
 ## 有 PDF 预览吗？
 
-- **桌面版**：有。原生工作区本身就是 LuaLaTeX 渲染的页面，也可以导出 PDF。
+- **桌面版**：有。原生工作区本身就是 LuaLaTeX 渲染的页面；「导出干净 PDF」仅对已确认的当前帧可用，写明源码版本并使用原生保存对话框。
 - **网页版**：没有。网页版不做真实编译。
 
 ## 支持多文件项目吗？
@@ -33,7 +33,7 @@
 
 ## 支持哪些 LaTeX 宏包？
 
-取决于具体构造，而不是宏包名。Lineae 识别的是语法模式，例如 `booktabs` 的横线、选定的 AMS 数学环境、`figure` 中的 `\includegraphics`、TikZ / CircuiTikZ 图形。任意宏包的展开结果无法在浏览器里复现。详见 [LaTeX 支持范围](LaTeX-Support)。
+取决于具体构造，而不是宏包名。Lineae 识别的是语法模式，例如 `booktabs` 的横线、`tblr` / `tabularx` / `longtable` 的源码区间编辑、选定的 AMS 数学环境、`figure` 中的 `\includegraphics`、TikZ / CircuiTikZ 图形。任意宏包的展开结果无法在浏览器里复现。详见 [LaTeX 支持范围](LaTeX-Support)。
 
 ## 排版引擎怎么选？
 
@@ -45,7 +45,7 @@
 
 ## 为什么 Windows 安装包比较大？
 
-安装包使用**离线** WebView2 安装模式（自带运行时），并内置 MathLive、字体与 LuaLaTeX 资源。便携版要求系统已有 WebView2。请以 Release 附带的 SHA-256 校验文件核对下载。
+安装包使用**离线** WebView2 安装模式（自带运行时），并捆绑 MathLive、字体、rtex 0.0.8 及其 TeX 资源、PDF.js。便携版要求系统已有 WebView2。请以 Release 附带的 SHA-256 校验文件核对下载。
 
 ## 桌面版触摸板捏合不能缩放？
 

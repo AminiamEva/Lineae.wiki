@@ -21,7 +21,7 @@ ProseMirror 文档树（可编辑）
 
 导出时反向进行：受支持的节点重新序列化为 LaTeX，不透明块按原文输出。
 
-> 本页描述的是**网页版 JS 排版管线**的子集。桌面版的原生 LuaLaTeX 工作区在真实 TeX 渲染之上支持更多构造（如 `tabularx`、`tabularray`、`longtable`、TikZ / CircuiTikZ 可视化编辑），未支持部分同样按源码保留。
+> 本页描述的是**网页版 JS 排版管线**的子集。桌面版的原生 LuaLaTeX 工作区由真实 TeX 引擎排版渲染，构造覆盖以真实引擎为准；未支持部分同样按源码保留。
 
 ## 支持的构造
 
@@ -52,6 +52,7 @@ ProseMirror 文档树（可编辑）
 - 部分列格式说明
 - `\multicolumn`
 - `booktabs` 的 `\toprule`、`\midrule`、`\bottomrule`
+- `tblr`（tabularray）、`tabularx`、`longtable` 与表格浮动体：保留原始源码，单元格编辑只对源码区间打补丁（PR #26 模型）
 
 **数学**
 

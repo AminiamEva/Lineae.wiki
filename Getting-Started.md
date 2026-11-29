@@ -16,7 +16,7 @@
 | macOS Apple Silicon | DMG / 应用 ZIP（ad-hoc 签名） |
 | Linux x86_64 | AppImage / Debian 包 |
 
-桌面版内置 LuaLaTeX，默认在**原生排版工作区**打开文档：页面由真实 LuaLaTeX 渲染，直接在渲染结果上编辑文字、公式、表格和 TikZ 图。详见 [桌面版](Desktop)。
+桌面版捆绑 rtex 0.0.8（LuaLaTeX），默认在**原生排版工作区**打开文档：页面由真实 LuaLaTeX 渲染，直接在渲染结果上编辑文字、公式和表格。详见 [桌面版](Desktop)。
 
 ## 本地运行（网页版）
 
@@ -69,7 +69,7 @@ python3 -m http.server 8000 --directory apps/web
 
 ## 第一次使用
 
-1. 打开后进入**起始页**，可以从空白模板目录新建文档，也可以打开已有 `.tex` 文件或工程。
+1. 打开应用后即可编辑：新建文档使用默认模板前导区，也可以打开已有 `.tex` 文件或工程。
 2. 直接在正文、公式和表格里编辑；网页版不支持的构造会作为源码块保留，可在「源码」模式中查看和修改。
 3. `Ctrl+S`（macOS 为 `Cmd+S`）保存。浏览器支持 File System Access API 时写回原文件，否则退回下载。
 4. 新建或打开**工程**可以管理多文件文档：侧栏文件树、`\include`/`\input` 导航、大纲跳转都在其中，见 [功能概览](Features)。

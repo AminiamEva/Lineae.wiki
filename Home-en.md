@@ -6,7 +6,7 @@
 
 Lineae is a **WYSIWYG LaTeX editor** under active development, aimed at papers, lecture notes, and technical documents. It reads and writes ordinary `.tex` files; the goal is not merely to replace LaTeX commands with a graphical interface, but to make **the typesetting in the editor match the result of compiling the same document with a TeX engine as closely as possible**.
 
-> **Current status: v0.2.3.** The web app uses JS typesetting calibrated against XeLaTeX / LuaLaTeX / pdfLaTeX engine profiles. The desktop apps (Windows x64, macOS Apple Silicon, Linux x86_64) bundle LuaLaTeX and open documents by default in a **native typesetting workspace** that edits pages rendered by real TeX. Multi-file projects, visual TikZ / CircuiTikZ editing, and header/footer & page-break editing are available. Full parity with compiled output remains a goal the project keeps closing in on.
+> **Current status: v0.2.3.** The web app uses JS typesetting calibrated against XeLaTeX / LuaLaTeX / pdfLaTeX engine profiles. The desktop apps (Windows x64, macOS Apple Silicon, Linux x86_64) bundle rtex 0.0.8 (LuaLaTeX) and open documents by default in a **native typesetting workspace** that edits pages rendered by real TeX. Multi-file projects, TikZ / CircuiTikZ editing, and header/footer & page-break editing are available. Full parity with compiled output remains a goal the project keeps closing in on.
 
 - Use online: <http://lineae.aminiam.com/>
 - Source and issues: <https://github.com/AminiamEva/Lineae>

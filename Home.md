@@ -6,7 +6,7 @@
 
 Lineae 是一款正在开发的 **LaTeX 所见即所得编辑器**，面向论文、讲义和技术文档。它直接读写普通 `.tex` 文件；目标不只是用图形界面代替 LaTeX 命令，而是让**编辑区里的排版尽量接近同一份文档经 TeX 引擎编译后的结果**。
 
-> **当前状态：v0.2.3。** 网页版使用与 XeLaTeX / LuaLaTeX / pdfLaTeX 档案校准的 JS 排版；桌面版（Windows x64、macOS Apple Silicon、Linux x86_64）内置 LuaLaTeX，默认在**原生排版工作区**中直接编辑真实 TeX 渲染的页面。多文件项目、TikZ / CircuiTikZ 可视化编辑、页眉页脚与分页符编辑均已可用。与编译结果的完全一致仍是持续逼近的目标。
+> **当前状态：v0.2.3。** 网页版使用与 XeLaTeX / LuaLaTeX / pdfLaTeX 档案校准的 JS 排版；桌面版（Windows x64、macOS Apple Silicon、Linux x86_64）捆绑 rtex 0.0.8（LuaLaTeX），默认在**原生排版工作区**中直接编辑真实 TeX 渲染的页面。多文件项目、TikZ / CircuiTikZ 编辑、页眉页脚与分页符编辑均已可用。与编译结果的完全一致仍是持续逼近的目标。
 
 - 在线使用：<http://lineae.aminiam.com/>
 - 源码与问题反馈：<https://github.com/AminiamEva/Lineae>
