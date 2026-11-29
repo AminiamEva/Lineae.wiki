@@ -1,76 +1,73 @@
 # 架构
 
-Lineae 的编辑模型是 ProseMirror 文档树，由 Tiptap 承载；MathLive 负责交互式数学输入；独立的 LaTeX 模块负责解析与序列化。`.tex` 源码始终是正式文档，TeX 引擎是最终排版的权威。
+**中文** · [Architecture-en](Architecture-en)
+
+Lineae 的编辑模型是 ProseMirror 文档树，由 Tiptap 承载；MathLive 负责交互式数学输入；独立的 LaTeX 模块负责解析与序列化。`.tex` 源码始终是正式文档，TeX 引擎是最终排版的权威。桌面版在此之上提供由真实 LuaLaTeX 渲染的原生工作区。
 
 ## 分层
 
 ```text
-浏览器界面 / Tauri 外壳
+浏览器界面 / Tauri 外壳（功能区、状态栏、起始页）
+        |
+        v
+工作模式：Document / Source / Split
         |
         v
 Tiptap / ProseMirror  <---->  MathLive
         |
         v
-LaTeX 导入与导出
+LaTeX 导入与导出（源码逐字节保留）
         |
         +---- 已识别语法 -> 可编辑文档节点
         |
         +---- 未识别语法 -> 保留的源码块
         |
         v
-      .tex 文件
+      .tex 文件 / 工程
+
+排版引擎档案（XeLaTeX / LuaLaTeX / pdfLaTeX）
+        |
+        +---- 网页版：JS 排版管线（布局 + 分页）
+        +---- 桌面版：原生 LuaLaTeX 工作区（rtex 渲染 + 混合编辑）
 
 BibTeX / BibLaTeX 模块
-        |
-        +---- 解析、校验、编辑、序列化
-        +---- 对 .tex 源码做引用检查
+        +---- 解析、校验、编辑、序列化、引用检查
 ```
 
 ## 编辑器
 
-- `src/main.js` 组装编辑器、命令工具栏、源码视图、文件输入和显示控制。
+- `src/main.js` 组装编辑器、功能区、源码视图、工程侧栏和显示控制。
 - 所有变更走 ProseMirror transaction，因此选区映射、撤销和重做是统一的。
-- 列表、标题、段落和表格使用编辑器自带的结构化命令，而不是直接改 DOM。
+- Document / Source / Split 三种工作模式共享同一文档模型；源码模式是整篇文档的显式编辑，应用后重建可编辑投影。
 
 ### 排版引擎与分页
 
 - `latex/typeset-layout.mjs` 根据 `\documentclass` 和字体/行距声明推导字号、基线、缩进与页面容量，并在块与段落视觉行边界规划分页。pdfLaTeX 路径额外检测字体宏包（`lmodern`、`mathpazo`、`newtxtext`、`helvet` 等）来推导 Computer Modern 字体栈。
-- `src/typesetting/engine-profile.mjs` 为三种引擎（XeLaTeX、LuaLaTeX、pdfLaTeX）提供统一的引擎档案接口：`documentStyle()`、段落参数与 CJK 精度评估。
-- `src/typesetting/engine-resolution.mjs` 从源码推断引擎：`% !TeX program` magic comment、引擎原语（`\XeTeX…`、`\directlua`）与特征宏包（`xeCJK`、`luatexja`）。显式选择优先，推断冲突时回落全局默认。
+- `src/typesetting/engine-profile.mjs` 为三种引擎提供统一的引擎档案接口：`documentStyle()`、段落参数与 CJK 精度评估。
+- `src/typesetting/engine-resolution.mjs` 从源码推断引擎：`% !TeX program` magic comment、引擎原语（`\XeTeX…`、`\directlua`）与特征宏包（`xeCJK`、`luatexja`）。显式选择优先，推断冲突时回落全局默认，并把冲突标到源码位置。
 - `src/editor/typeset-pagination.js` 只生成背景纸张和 `translate` 样式；不向 ProseMirror 文档插入节点，也不把布局状态写到可编辑节点。
 - `latex/geometry.mjs` 在没有 `geometry` 宏包时使用 `article.cls` 的原生页面尺寸，而不是 geometry 的默认边距。
-- `assets/fonts/latin-modern` 内置 Latin Modern OTF，用于接近 XeLaTeX 的字形与度量；pdfLaTeX 档案改用 Computer Modern / CMU 字体栈。
-- 桌面版通过 `apps/web/src/ui/native-tex-preview.mjs` 提供基于 rtex/LuaLaTeX 的原生预览面板，与 JS 排版管线并行。
+- `assets/fonts/latin-modern` 内置 Latin Modern OTF；pdfLaTeX 档案改用 Computer Modern / CMU 字体栈。
 
-### 数学
+### 原生 TeX 工作区（桌面版）
 
-- `src/editor/math-node.js` 把 MathLive 适配成行内原子节点。
-- 公式输入通过 transaction 提交，不维护第二份文档状态。
-- 命令补全覆盖数学命令；文档级命令菜单负责结构插入。
+- `src/ui/native-tex-preview.mjs` 与 `src/editor/native-surface/` 实现由 rtex（内置 LuaLaTeX）渲染页面的直接编辑：文字、行内与行间公式、表格、TikZ。
+- 混合编辑管线：输入即时可见，LaTeX 几何在后台更新后与已绘制字形对齐；待生效的 DOM 编辑在几何到达前标记为 stale。
+- ProseMirror 仍是唯一的文档模型与历史；原生页面只接管指针、键盘与 IME 输入。
+- 未识别或过期的几何从不回写猜测的源码范围；编辑只应用到「验证过的源码区间」。
+- 传统 JS 排版管线保留为后备，可在设置中切回（重启生效）。
 
-### 光标与选区
+### 工程模型
 
-- `src/editor/caret-motion.js` 与 `src/editor/selection-motion.js` 共用页面坐标系和动画时钟。
-- 文本高亮基于实测的文字运行位置；公式等原子节点使用自身边界。
-- 浏览器与 ProseMirror 仍然拥有选区，动画只是把显示位置重新对准。
-- IME 组字和「减少动态效果」偏好下使用原生渲染；MathLive 与表格单元格选区保留自己的绘制。
-- `src/editor/space-overlay.js` 单独更新光标，与不可见字符标记分离。
+- `src/project/` 维护工程文件树、`\include` / `\input` 依赖图与主文件解析。
+- 引擎选择按工程解析（`project.resolveTypesetting`），冲突诊断定位到具体文件与源码位置。
+- Document 模式支持跨文件的连续编辑与跨文件选择、替换；大纲跳转跨文件工作。
 
-### LaTeX 编解码
+## LaTeX 编解码
 
-- `src/editor/latex-codec.js` 在受支持 LaTeX 与编辑器树之间转换。
+- `src/editor/latex-codec.js` 在受支持 LaTeX 与编辑器树之间转换；解析与编辑检查点逐字节保留未触碰的源码。
 - `latex/document.mjs` 保留前言、document 边界和不透明源码块。
-- `latex/inline.mjs` 识别受支持的行内语法。
-- `latex/tables.mjs` 识别简单表格语法。
-- `latex/packages.mjs` 解析导出时需要的宏包依赖。
-
-## 源码模式
-
-源码模式是**整篇文档的显式编辑**。应用源码后会重建可编辑投影：
-
-- 未识别构造仍然是不透明节点，只在源码模式中可编辑。
-- 源码编辑会重置富文本历史。
-- 这是当前保证「不丢失无法识别内容」的主要手段。
+- `latex/inline.mjs` 识别受支持的行内语法；`latex/tables.mjs` 识别简单表格语法；`latex/packages.mjs` 解析导出时需要的宏包依赖。
 
 ## 参考文献模块
 
@@ -92,21 +89,21 @@ BibTeX/BibLaTeX 引擎与编辑器界面分离，拥有自己的公开 API 与�
 
 `pages.yml` 在每次 push 到 `main` 时构建、运行 LaTeX / 配置 / 参考文献 / 浏览器回归测试，然后部署到 GitHub Pages（<http://lineae.aminiam.com/>）。
 
-`desktop.yml` 在 PR、`v*` 标签和手动触发时构建 Windows 桌面预览包，标签构建发布 prerelease。见 [桌面版](Desktop)。
+桌面产物由 `desktop.yml`（Windows）、`macos-release.yml`（Apple Silicon）与 `linux-release.yml`（x86_64）构建；原生 TeX 的基线与验收由 `native-tex.yml` 在真实 TeX 环境的远程 runner 上运行。见 [开发](Development) 与 [桌面版](Desktop)。
 
 ## 保真度边界
 
-编辑器的浏览器布局**没有**按 XeLaTeX 的断行或任意宏包展开进行校准：
+网页版 JS 排版**没有**按 TeX 的断行或任意宏包展开进行校准：
 
 - 字体度量、字距、段落间距是近似值。
-- 分页未实现，编辑区是连续排版。
 - 受支持区块被编辑后，源码中的空白、注释和命令写法可能改变。
 - 复杂宏包构造与源码细节需要专门的适配器和无损语法模型。
 
-渲染与编译在架构上分离，但这**不是**接受不同视觉结果的理由。桌面版的 LuaLaTeX 原生预览提供了编译参照，用来逐步校准字体度量、数学布局、间距、断行，最终是页面布局。
+桌面版原生工作区由真实 LuaLaTeX 渲染，是排版一致性的参照与目标形态；网页版排版管线继续按引擎档案校准度量、数学布局、间距与分页。
 
 ## 相关文档
 
+- [V3 架构](https://github.com/AminiamEva/Lineae/blob/main/docs/V3_ARCHITECTURE.md)
+- [原生 TeX 迁移](https://github.com/AminiamEva/Lineae/blob/main/docs/native-tex/README.md)
+- [双引擎基线](https://github.com/AminiamEva/Lineae/blob/main/docs/dual-engine/)
 - [编辑器架构](https://github.com/AminiamEva/Lineae/blob/main/docs/EDITOR_ARCHITECTURE.md)
-- [实现路线图](https://github.com/AminiamEva/Lineae/blob/main/docs/IMPLEMENTATION_ROADMAP.md)
-- [桌面预览说明](https://github.com/AminiamEva/Lineae/blob/main/docs/desktop-preview.md)

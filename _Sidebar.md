@@ -1,5 +1,7 @@
 **Lineae**
 
+中文 | [English](Home-en)
+
 - [首页](Home)
 - [快速开始](Getting-Started)
 
@@ -22,3 +24,32 @@
 - [源码仓库](https://github.com/AminiamEva/Lineae)
 - [问题反馈](https://github.com/AminiamEva/Lineae/issues)
 - [在线使用](http://lineae.aminiam.com/)
+
+---
+
+**English**
+
+中文 | [English](Home-en)
+
+- [Home](Home-en)
+- [Getting Started](Getting-Started-en)
+
+**Using**
+
+- [Features](Features-en)
+- [Shortcuts](Shortcuts-en)
+- [Configuration](Configuration-en)
+- [LaTeX Support](LaTeX-Support-en)
+- [Desktop](Desktop-en)
+
+**Development**
+
+- [Architecture](Architecture-en)
+- [Development](Development-en)
+
+**Other**
+
+- [FAQ](FAQ-en)
+- [Source](https://github.com/AminiamEva/Lineae)
+- [Issues](https://github.com/AminiamEva/Lineae/issues)
+- [Web app](http://lineae.aminiam.com/)

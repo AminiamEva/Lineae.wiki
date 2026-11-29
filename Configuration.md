@@ -1,5 +1,7 @@
 # 配置
 
+**中文** · [Configuration-en](Configuration-en)
+
 Lineae 的界面偏好和快捷键使用 YAML 配置。仓库里的 `apps/web/config.yaml` 是**默认值**，也是全部可用键的参考；用户修改后的内容保存在浏览器本地。
 
 ## 工作方式
@@ -20,7 +22,7 @@ typesetting:
   defaultEngine: lualatex  # lualatex | xelatex | pdflatex
 
 interface:
-  language: auto          # auto | en | zh-CN
+  language: auto          # auto | en | zh-CN | zh-Hant
   theme: system           # system | light | dark
   zoom: 100               # 50–300 的整数，百分比
   zoomOnCtrlWheel: true   # Ctrl+滚轮 / 触摸板捏合缩放文档
@@ -42,32 +44,42 @@ editing:
 keybindings:
   chordTimeoutMs: 1500    # 组合序列的超时，100–10000 ms
   global:
-    save: [ctrl+s, meta+s]
-    zoomIn: [ctrl+=, meta+=, ctrl+plus, meta+plus, ctrl+shift+plus, meta+shift+plus]
-    zoomOut: [ctrl+-, meta+-]
-    zoomReset: ctrl+0
+    save: [ctrl+s, mod+s]
+    open: [mod+o, ctrl+o]
+    saveAs: [mod+shift+s, ctrl+shift+s]
+    newProject: [mod+shift+n, ctrl+shift+n]
+    openProject: [mod+shift+o, ctrl+shift+o]
+    toggleFiles: mod+p
+    documentMode: mod+e 1
+    sourceMode: mod+e 2
+    splitMode: mod+e 3
+    settings: [mod+comma, ctrl+comma]
+    toggleRibbon: mod+alt+r
+    formattingMarks: mod+8
+    zoomIn: [ctrl+equal, mod+equal, ctrl+plus, mod+plus]
+    zoomOut: [ctrl+minus, mod+minus]
+    zoomReset: [mod+0, ctrl+0]
   editor:
-    insertDisplayMath: ctrl+e c
-    toggleBox: ctrl+e b
-    editMath: ctrl+e e
-    alignLeft: ctrl+e l
-    alignRight: ctrl+e r
-    alignCenter: ctrl+e i
-    find: ctrl+f
-    leaveEnvironment: ctrl+j
-    leaveAllEnvironments: ctrl+shift+j
-    # 浏览器保留 Ctrl+T，改用 Ctrl+Alt+T；Ctrl+E T 是等价别名。
-    toggleContextMarker: [ctrl+alt+t, ctrl+e t]
-    ignoreBrowserZoomReset: null
+    insertDisplayMath: mod+f
+    insertInlineMath: mod+shift+f
+    insertEquation: mod+alt+f
+    insertCases: mod+e shift+c
+    toggleBox: mod+e b
+    editMath: mod+e e
+    alignLeft: mod+e l
+    alignRight: mod+e r
+    alignCenter: mod+e i
+    find: mod+e f
+    leaveEnvironment: [mod+j, ctrl+j]
+    leaveAllEnvironments: [mod+shift+j, ctrl+shift+j]
+    # 浏览器保留 Ctrl+T，无法送达页面；Ctrl+E T 是等价别名。
+    toggleContextMarker: [mod+e t, mod+alt+t]
     literalBacktick: alt+backtick
     undo: mod+z
     redo: [mod+y, mod+shift+z]
     toggleBold: mod+b
-    toggleItalic: mod+i
-    toggleStrike: mod+shift+s
-    toggleCode: null
+    toggleItalic: null
     toggleCodeBlock: mod+alt+c
-    toggleBlockquote: null
     toggleBulletList: mod+shift+8
     toggleOrderedList: mod+shift+7
     paragraph: mod+alt+0
@@ -75,38 +87,46 @@ keybindings:
     subsection: mod+alt+2
     subsubsection: mod+alt+3
     hardBreak: mod+enter
+    dollar: '$'
+    toggleSuperscript: [mod+6, ctrl+6]
+    toggleSubscript: [mod+shift+minus, ctrl+shift+minus]
+    insertTable: mod+shift+6
+    openTikz: mod+shift+t
   paragraph:
-    toggleIndent: ctrl+i
+    toggleIndent: [mod+i, ctrl+i]
   table:
-    addRow: ctrl+e shift+r
-    addColumn: ctrl+e shift+c
+    addRow: mod+e shift+r
+    addColumn: mod+e shift+c
+    deleteRow: mod+e x
+    deleteColumn: mod+e y
   math:
-    superscript: ctrl+6
-    subscript: ctrl+-
-    leaveEnvironment: [ctrl+0, ctrl+j]
-    leaveFormula: ctrl+shift+j
-    addRow: ctrl+e r
-    addColumn: ctrl+e c
-    toggleDisplayStyle: ctrl+e t
-    literalFence: ctrl+e shift+t
-    left: ctrl+l
-    right: ctrl+r
-    frac: ctrl+f
-    sqrt: ctrl+2
-    indexedRoot: ctrl+shift+2
-    int: ctrl+i
-    matrix: ctrl+m
-    pmatrix: ctrl+shift+m
-    bmatrix: ctrl+alt+m
-    Bmatrix: ctrl+alt+shift+m
-    sum: [ctrl+shift+s, ctrl+alt+s]
-    prod: ctrl+shift+p
-    iint: ctrl+shift+i
-    iiint: ctrl+alt+shift+i
+    superscript: [mod+6, ctrl+6]
+    subscript: [mod+minus, ctrl+minus]
+    frac: mod+f
+    sqrt: [mod+2, ctrl+2]
+    indexedRoot: [mod+shift+2, ctrl+shift+2]
+    int: mod+i
+    matrix: [mod+shift+m, ctrl+shift+m]
+    pmatrix: [mod+m, ctrl+m]
+    bmatrix: [mod+alt+m, ctrl+alt+m]
+    Bmatrix: [mod+alt+shift+m, ctrl+alt+shift+m]
+    sum: [mod+shift+s, ctrl+shift+s, ctrl+alt+s]
+    prod: mod+shift+p
+    iint: [mod+shift+i, ctrl+shift+i]
+    iiint: [mod+alt+shift+i, ctrl+alt+shift+i]
     oint: alt+i
     oiint: alt+shift+i
-    undo: ctrl+z
-    redo: ctrl+y
+    undo: mod+z
+    redo: [mod+y, mod+shift+z]
+    palette: backslash
+    nextSlot: tab
+    previousSlot: shift+tab
+    eraseObject: [backspace, delete]
+  source:
+    find: mod+f
+    replace: mod+h
+    undo: mod+z
+    redo: [mod+y, mod+shift+z]
 ```
 
 ## 快捷键写法
@@ -119,7 +139,7 @@ keybindings:
 | `null` | 显式禁用该命令 |
 | `mod` | Windows/Linux 上为 `Ctrl`，macOS 上为 `Cmd` |
 
-可用修饰键：`ctrl`、`meta`、`alt`、`shift`。快捷键最多包含两段；第一段必须含 `ctrl`、`alt` 或 `meta`（也可以是功能键），第二段可以是普通字符，不能是 `Escape`。
+可用修饰键：`mod`、`ctrl`、`meta`、`alt`、`shift`。快捷键最多包含两段；第一段必须含 `ctrl`、`alt` 或 `meta`（也可以是功能键），第二段可以是普通字符，不能是 `Escape`。`mod` 在 macOS 上转为 `Command`，Windows/Linux 上为 `Ctrl`；明确填写 `meta` / `cmd` 时不做平台转换。大写字母表示 `Shift` + 对应字母。组合键中的反斜杠可写 `backslash`，逗号可写 `comma`。
 
 ## 校验规则
 
@@ -127,7 +147,7 @@ keybindings:
 | --- | --- |
 | `version` | 必须是 `2` |
 | `typesetting.defaultEngine` | `lualatex`、`xelatex`、`pdflatex` |
-| `interface.language` | `auto`、`en`、`zh-CN` |
+| `interface.language` | `auto`、`en`、`zh-CN`、`zh-Hant` |
 | `interface.theme` | `system`、`light`、`dark` |
 | `interface.zoom` | 50–300 的整数 |
 | `interface.toolbar` | `open`、`saveAs`、`download`、`language`、`assets` 的子集，不可重复 |
